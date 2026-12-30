@@ -1,0 +1,106 @@
+LAPORAN KEMAS KINI PWA KALKULATOR BUKU LOG UPB — V4
+Tarikh: 1 Disember 2026 (Malaysia)
+
+ASAS DAN KESELAMATAN FAIL
+ZIP asal diekstrak ke baseline, dibaca dan disalin sebelum perubahan.
+ZIP asal tidak ditimpa. Tiada deploy, commit atau push ke GitHub.
+SHA-256 ZIP asal: 5beb891f89a8086f49e583599eca4cd9b84b318f174a8021d8bc27ff9182992a
+
+FAIL DIUBAH / SEBAB / RINGKASAN KOD
+1. index.html — menggantikan input akhir berasingan dengan senarai bacaan,
+   butang tambah/tetapkan/batal, status dan langkah pengiraan jarak.
+2. assets/js/app.js — bacaan dinamik tanpa had tetap, validasi, autosave,
+   draf setiap helaian, migrasi rekod lama, sejarah bacaan, validasi semula
+   helaian berikutnya dan paparan formula menggunakan nilai sebenar penuh.
+3. assets/css/style.css — tambahan terhad kepada odometer untuk jarak susunan
+   dan butang responsif. Seluruh CSS asal dikekalkan bait demi bait sebagai
+   awalan; warna, tema, font, ikon dan komponen asal digunakan semula.
+4. service-worker.js — nama cache dinaikkan daripada runtime-formula-v3
+   kepada runtime-v4. Kaedah network-first/offline asal dikekalkan.
+5. README.md — nota penggunaan V4 ditambah; dokumentasi asal dikekalkan.
+6. LAPORAN-V4.txt — fail laporan baharu ini.
+
+FORMULA ASAL DIKEKALKAN
+Jarak helaian = odometer akhir - odometer awal.
+Jika pernah isi minyak: baki = kapasiti tangki -
+ ((odometer akhir - odometer isi terakhir) / kadar standard).
+Jika belum isi minyak: baki = baki awal bulan - jarak terkumpul/kadar standard.
+Penggunaan = baki awal bulan + jumlah liter dibeli terkumpul - baki akhir.
+Kadar = jarak terkumpul / penggunaan; Math.round asal dikekalkan.
+Kes khas penggunaan tidak positif masih menghasilkan kadar 0 seperti asal.
+Tiada formula bahan api baharu. Pengiraan dalaman kekal JavaScript Number
+berketepatan penuh; tiada toFixed untuk nilai dalaman atau bawa ke helaian lain.
+Baki dan penggunaan dipaparkan dengan 3 perpuluhan, kadar nombor bulat.
+Pembelian RM 2 perpuluhan dan format jarak asal dikekalkan.
+Formula jarak hanya dipaparkan dalam bahagian BACAAN ODOMETER termasuk sejarah.
+
+KEPUTUSAN UJIAN PELAYAR
+Microsoft Edge headless sebenar, profil ujian berasingan, pelayan localhost.
+01. PASS: Odometer awal dan tiada input akhir berasingan.
+02. PASS: Sekat pemuktamadan sebelum bacaan akhir.
+03. PASS: Tambah bacaan, beza dan jumlah sementara.
+04. PASS: Autosave dan pemulihan draf.
+05. PASS: Tetapkan dan batalkan akhir.
+06. PASS: Sunting, padam dan bacaan menurun.
+07. PASS: Formula asal tanpa pembelian dan 3 perpuluhan.
+08. PASS: Sambungan helaian, formula dengan pembelian dan pembundaran.
+09. PASS: Ringkasan, sejarah bacaan dan formula.
+10. PASS: Sunting terdahulu dan kira semula berikutnya.
+11. PASS: Sekat suntingan yang merosakkan helaian berikutnya.
+12. PASS: Desktop dan telefon tiada limpahan mendatar.
+13. PASS: Rekod versi lama dan draf lama tanpa kehilangan data.
+14. PASS: Service worker dan muat semula offline.
+15. PASS: Draf setiap helaian kekal selepas navigasi balik.
+16. PASS: Bacaan kosong, perpuluhan, negatif dan jarak sifar disekat.
+17. PASS: Tiada had tetap: 120 bacaan dan autosave lengkap.
+18. PASS: Pilihan bahan api dan pemadaman rekod asal.
+
+PENGESAHAN TAMBAHAN
+PASS: node --check bagi app.js.
+PASS: 1,000 senario deterministik x 5 helaian (5,000 helaian) membandingkan
+semua medan hasil pengiraan asal dengan V4. Semua nilai asal sama tepat,
+termasuk nilai pecahan, jumlah terkumpul dan kadar selepas pembundaran.
+PASS: jumlah 85 + 65 + 200 = 350 km sama dengan 25350 - 25000.
+PASS: tiada had tetap dikodkan; 120 bacaan diuji dan disimpan.
+PASS: manifest, logo dan kedua-dua ikon tidak berubah secara bait.
+PASS: perbandingan piksel halaman Home dan Maklumat Bulan pada 1440 px dan
+390 px menunjukkan tiada perbezaan dengan baseline. Tangkapan helaian
+sebelum/selepas turut disemak; susunan berubah hanya di kawasan odometer
+serta anjakan menegak biasa akibat pertambahan kandungan. Tiada redesign.
+PASS: daftar service worker, muat semula offline dan sambung keputusan
+menggunakan data tempatan berjaya. Cache baharu telah dikonfigurasi.
+
+KESERASIAN DAN TINGKAH LAKU
+Kunci localStorage bukuLogCalculatorV1 dikekalkan. Rekod lama dibuka dengan
+bacaan akhir lama sebagai satu bacaan selepas bacaan awal. Bacaan pertengahan
+lama tidak direka kerana versi terdahulu tidak menyimpannya. Draf lama yang
+mempunyai odometer akhir turut dipulihkan. Autosave menyimpan bacaan kosong
+semasa pengisian, dan validasi menyekat pemuktamadan sehingga bacaan sah.
+Bacaan sama dibenarkan sebagai jarak segmen 0, tetapi jumlah helaian mesti
+positif seperti validasi asal. Odometer kekal nombor bulat seperti input asal.
+Jika perubahan terdahulu menjejaskan kesahan helaian berikutnya, simpanan
+perubahan disekat dan nombor helaian ditunjukkan. Pengiraan sah disimpan
+semula secara berantai; bacaan fizikal helaian berikutnya tidak dialihkan.
+
+HAD PENGESAHAN / BELUM DILAKSANAKAN
+- Paparan telefon diuji melalui emulasi viewport 390 px; belum diuji pada
+  telefon fizikal, Safari/iOS, Firefox atau pemasangan ke skrin utama sebenar.
+- Ujian offline menggunakan emulasi rangkaian Edge selepas aset dicache;
+  bukan ujian kehilangan rangkaian pada peranti fizikal.
+- Belum diuji pada domain GitHub Pages sebenar atau migrasi cache pada
+  peranti pengguna sebenar kerana tiada deployment dibenarkan.
+- Regresi tertumpu pada aliran setup, helaian, keputusan, sejarah, navigasi,
+  bahan api, autosave, ringkasan dan formula. Dialog reset bulan/mula baharu
+  dengan rekod aktif serta had kuota localStorage tidak diuji secara khusus.
+- Tiada isu gagal yang diketahui dalam ujian akhir yang disenaraikan.
+
+FAIL UNTUK DIGANTIKAN DALAM GITHUB
+index.html
+assets/js/app.js
+assets/css/style.css
+service-worker.js
+README.md (dokumentasi)
+LAPORAN-V4.txt (tambahan dokumentasi, pilihan untuk repositori)
+
+Semua aset asal dan manifest turut disertakan dalam ZIP lengkap. Kekalkan
+struktur folder. Tiada arahan deployment telah dilaksanakan.
